@@ -1,0 +1,4 @@
+pyyaml
+shellcheck-py
+actionlint-py
+zizmor==1.30.1

@@ -1,0 +1,38 @@
+name: Check
+
+# Runs only for this repository. Workflows are not community health files, so other
+# DustyStudy repositories do not inherit this file.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Harden runner
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      # Hash-pinned, including transitive deps (regen command in the requirements-dev.txt header).
+      - name: Install check tools
+        run: |
+          python3 -m venv "$RUNNER_TEMP/dev"
+          "$RUNNER_TEMP/dev/bin/pip" install --quiet --require-hashes --only-binary=:all: -r requirements-dev.txt
+
+      # The same checks the Claude Stop hook runs: YAML/JSON parse, shellcheck, actionlint, zizmor --offline.
+      - name: Run scripts/check.sh
+        run: PATH="$RUNNER_TEMP/dev/bin:$PATH" bash scripts/check.sh

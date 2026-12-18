@@ -12,3 +12,20 @@ not have its own copy.
 A repository overrides a file by adding one of the same name. Issue templates
 are all-or-nothing: a repository with its own `.github/ISSUE_TEMPLATE` folder
 uses none of the templates here.
+
+## Checks and Claude agent setup
+
+These files apply to this repository only; GitHub does not pass them on to
+other repositories.
+
+- `scripts/check.sh` runs the fast checks: every YAML file and
+  `.claude/settings.json` parse, shellcheck, actionlint and `zizmor --offline`.
+  Run one part with `scripts/check.sh yaml|shell|actions`. Install the tools
+  with `pip install --require-hashes -r requirements-dev.txt` (the lock is
+  built for Linux).
+- The `Check` workflow runs `scripts/check.sh` on every pull request and push
+  to main.
+- A Claude Code Stop hook (`.claude/hooks/on-stop.sh`) runs `scripts/check.sh`
+  before a cloud session ends a turn and sends failures back to Claude.
+- `REVIEW.md` guides Claude Code Review; `.github/CODEOWNERS` marks the paths
+  that need a careful read.
