@@ -29,3 +29,6 @@ other repositories.
   before a cloud session ends a turn and sends failures back to Claude.
 - `REVIEW.md` guides Claude Code Review; `.github/CODEOWNERS` marks the paths
   that need a careful read.
+- `.claude/settings.json` denies Claude's Edit tool on the hook, the settings
+  files and `scripts/check.sh`. That is a guardrail only: shell commands can
+  still write those files, so the `Check` workflow is the real gate.
