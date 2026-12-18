@@ -32,6 +32,7 @@ jobs:
         run: |
           python3 -m venv "$RUNNER_TEMP/dev"
           "$RUNNER_TEMP/dev/bin/pip" install --quiet --require-hashes --only-binary=:all: -r requirements-dev.txt
+          bash scripts/install-actionlint.sh "$RUNNER_TEMP/dev/bin"
 
       # The same checks the Claude Stop hook runs: YAML/JSON parse, shellcheck, actionlint, zizmor --offline.
       - name: Run scripts/check.sh

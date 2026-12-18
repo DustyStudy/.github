@@ -44,7 +44,9 @@ Mark these Important, each with file and line evidence:
 
 ## Skip
 
-- Lockfiles (`requirements-dev.txt` hashes) and other generated content.
+- The repetitive hash lines in `requirements-dev.txt`. Still review every package or
+  version that is added or changed there, and the pinned version and sha256 in
+  `scripts/install-actionlint.sh`: `--require-hashes` passes for whatever is pinned.
 - Findings actionlint, zizmor, shellcheck or the YAML parse already report. A passing
   tool never ends the review of what a change does.
 - Wording and tone of the community files unless the meaning changes.

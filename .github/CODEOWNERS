@@ -14,7 +14,7 @@
 # CI, Claude agent setup and the checks that define done.
 /.github/                         @DustyStudy
 /.claude/                         @DustyStudy
-/scripts/check.sh                 @DustyStudy
+/scripts/                         @DustyStudy
 /REVIEW.md                        @DustyStudy
 /requirements-dev.txt             @DustyStudy
 /requirements-dev.in              @DustyStudy

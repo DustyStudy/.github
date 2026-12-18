@@ -22,7 +22,8 @@ other repositories.
   `.claude/settings.json` parse, shellcheck, actionlint and `zizmor --offline`.
   Run one part with `scripts/check.sh yaml|shell|actions`. Install the tools
   with `pip install --require-hashes -r requirements-dev.txt` (the lock is
-  built for Linux).
+  built for Linux) and `scripts/install-actionlint.sh <bin dir>`, which
+  installs the actionlint release binary checked against a pinned sha256.
 - The `Check` workflow runs `scripts/check.sh` on every pull request and push
   to main.
 - A Claude Code Stop hook (`.claude/hooks/on-stop.sh`) runs `scripts/check.sh`
