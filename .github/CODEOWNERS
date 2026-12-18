@@ -1,0 +1,20 @@
+# Applies to this repository only: CODEOWNERS is not a community health file, so
+# other DustyStudy repositories do not inherit it.
+# Solo repo: code-owner review is not required by the ruleset (the owner can't approve
+# their own PR). This file documents the paths whose changes need a careful read.
+
+# Default community files every public DustyStudy repo without its own copy uses.
+/SECURITY.md                      @DustyStudy
+/CODE_OF_CONDUCT.md               @DustyStudy
+/CONTRIBUTING.md                  @DustyStudy
+/SUPPORT.md                       @DustyStudy
+/.github/ISSUE_TEMPLATE/          @DustyStudy
+/.github/pull_request_template.md @DustyStudy
+
+# CI, Claude agent setup and the checks that define done.
+/.github/                         @DustyStudy
+/.claude/                         @DustyStudy
+/scripts/                         @DustyStudy
+/REVIEW.md                        @DustyStudy
+/requirements-dev.txt             @DustyStudy
+/requirements-dev.in              @DustyStudy
